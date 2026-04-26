@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرجع الفيزياء الكهربية · ثانوية عامة 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg-light: #fbfbf9;
+      --paper: #ffffff;
+      --ink: #1a1e2e;
+      --primary: #e05a00;
+      --primary-light: #f97316;
+      --accent-gold: #f59e0b;
+      --soft-border: #e0d5cb;
+      --muted: #6a5a4b;
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --dark-bg: #0f0a00;
+      --dark-paper: #1a1000;
+      --dark-ink: #f0e8d8;
+      --neon-1: #e05a00;
+      --neon-2: #f59e0b;
+      --neon-3: #ef4444;
+    }
+    body {
+      background: var(--bg-light);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark {
+      --bg-light: #0f0a00;
+      --paper: #1a1000;
+      --ink: #f0e8d8;
+      --soft-border: #3a2a10;
+      --muted: #a89070;
+      --glass-bg: rgba(26, 16, 0, 0.7);
+    }
+    h1, h2, h3, h4 { font-family: 'Tajawal', sans-serif; }
+
+    /* ========== Brand Bar ========== */
+    .brand-bar {
+      width: 100%;
+      background: #0f0a00;
+      padding: 16px 20px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(224,90,0,0.25);
+    }
+    .brand-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(26px, 7vw, 54px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      display: inline-block;
+      background: linear-gradient(90deg, #e05a00, #f97316, #f59e0b, #ef4444, #e05a00);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: brandShine 4s linear infinite;
+    }
+    .brand-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f97316, #f59e0b, #ef4444, transparent);
+      margin-top: 10px;
+      animation: lineGlow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes brandShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+    @keyframes lineGlow {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* ========== الغلاف ========== */
+    .cover {
+      min-height: 85vh;
+      background: linear-gradient(145deg, #1a0800 0%, #0f0a00 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px;
+      box-shadow: inset 0 -80px 80px -40px rgba(0,0,0,0.5);
+    }
+    .cover-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 30% 40%, rgba(224,90,0,0.12) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(239,68,68,0.10) 0%, transparent 40%);
+    }
+    .cover-badge {
+      border: 1px solid rgba(245,158,11,0.6);
+      padding: 6px 22px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--accent-gold);
+      margin-bottom: 30px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+    }
+    .cover-title {
+      font-size: clamp(50px, 12vw, 100px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .cover-title .orange { color: #f97316; }
+    .cover-title .red { color: #ef4444; }
+    .cover-title .small {
+      font-size: clamp(18px, 3.5vw, 32px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      display: block;
+      letter-spacing: 4px;
+      margin-top: 15px;
+    }
+
+    /* ========== الشريط العلوي ========== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--soft-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .search-wrapper { display: flex; gap: 8px; flex: 2 1 280px; }
+    #searchInput {
+      flex: 1; padding: 10px 18px; border: 2px solid var(--soft-border); border-radius: 60px;
+      font-family: 'Cairo', sans-serif; font-size: 15px; background: var(--paper); color: var(--ink);
+    }
+    #searchInput:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(224,90,0,0.2); }
+    #searchBtn {
+      background: var(--primary); color: white; border: none; border-radius: 60px; padding: 0 22px;
+      font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s;
+    }
+    #searchBtn:hover { background: #c04a00; transform: scale(0.97); }
+    .dark-toggle {
+      background: var(--primary-light); color: white; border: none; border-radius: 60px; padding: 8px 20px;
+      font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      margin-right: 12px;
+    }
+    .dark-toggle:hover { background: #e06010; transform: scale(0.97); }
+    .search-results {
+      max-height: 250px; overflow-y: auto; background: var(--paper); border-radius: 24px; margin-top: 8px;
+      padding: 8px; box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1); list-style: none; display: none;
+      position: absolute; width: 100%; z-index: 60;
+    }
+    .search-results li { padding: 10px 16px; border-radius: 40px; cursor: pointer; }
+    .search-results li:hover { background: var(--primary-light); color: white; }
+
+    /* ========== شريط التقدم ========== */
+    .progress-container { width: 100%; height: 5px; background: var(--soft-border); }
+    .progress-bar {
+      height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent-gold), #ef4444);
+      width: 0%; transition: width 0.1s;
+    }
+
+    /* ========== الفهرس ========== */
+    .toc-wrap { background: var(--dark-bg); padding: 30px 20px; }
+    .toc-title { color: var(--accent-gold); font-weight: 700; letter-spacing: 4px; margin-bottom: 20px; font-size: 18px; text-align: center; }
+    .cards-gallery { display: flex; flex-wrap: wrap; gap: 15px 25px; list-style: none; max-width: 1100px; margin: 0 auto; justify-content: center; }
+    .cards-gallery a {
+      color: #c4b4a9; text-decoration: none; font-size: 16px; font-weight: 600; padding: 10px 20px;
+      border-radius: 60px; background: rgba(255,255,255,0.05); border: 1.5px solid transparent;
+      display: inline-flex; align-items: center; gap: 10px; backdrop-filter: blur(4px); position: relative; overflow: hidden;
+    }
+    .cards-gallery a::before {
+      content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1));
+      background-size: 300% 300%; border-radius: 60px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .cards-gallery a:hover::before { opacity: 1; }
+    .cards-gallery a:hover { color: white; transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3); }
+    @keyframes neonMove {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* ========== الحاوية الرئيسية ========== */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .chapter { padding: 70px 0 40px; border-bottom: 1px solid var(--soft-border); }
+    .chapter.visible { opacity: 1; transform: translateY(0); }
+
+    .chapter-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+    .chapter-icon {
+      font-size: 48px; background: var(--glass-bg); width: 80px; height: 80px; border-radius: 30px;
+      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
+      border: 1px solid var(--soft-border); transition: all 0.4s; animation: softPulse 3s infinite; position: relative;
+    }
+    .chapter-icon::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3));
+      background-size: 200% 200%; border-radius: 33px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .chapter-icon:hover::before { opacity: 1; }
+    .chapter-icon:hover { transform: rotate(5deg) scale(1.1); border-color: transparent; }
+    @keyframes softPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(224,90,0,0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(224,90,0,0); }
+    }
+    .chapter-title { font-size: 38px; font-weight: 800; }
+
+    /* ========== Formula Box ========== */
+    .formula-box {
+      background: linear-gradient(135deg, #0f0a00, #1a0800);
+      border: 1px solid rgba(224,90,0,0.4);
+      border-radius: 20px;
+      padding: 20px 30px;
+      margin: 20px 0;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f97316;
+      font-family: 'Tajawal', sans-serif;
+      letter-spacing: 2px;
+    }
+    body.dark .formula-box { background: linear-gradient(135deg, #1a0800, #0f0a00); }
+
+    /* ========== بطاقات ========== */
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+    .bio-card {
+      background: var(--paper); color: var(--ink); border-radius: 32px; padding: 24px;
+      border: 1px solid var(--soft-border); backdrop-filter: blur(8px); position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .bio-card:hover { transform: translateY(-6px); box-shadow: 0 25px 30px -12px rgba(0,0,0,0.15); }
+    .bio-card::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1));
+      background-size: 300% 300%; border-radius: 35px; z-index: -1; opacity: 0; transition: opacity 0.4s;
+      animation: neonMove 3s linear infinite;
+    }
+    .bio-card:hover::before { opacity: 1; }
+
+    .pullquote {
+      border-right: 8px solid var(--primary); padding: 18px 30px; margin: 35px 0;
+      background: rgba(224,90,0,0.06); border-radius: 0 60px 60px 0; font-weight: 600; font-size: 18px;
+    }
+    .table-bio { width: 100%; border-collapse: collapse; margin: 30px 0; background: var(--paper); border-radius: 24px; overflow: hidden; }
+    .table-bio th { background: var(--primary); color: white; padding: 16px 18px; text-align: right; }
+    .table-bio td { padding: 14px 18px; border-bottom: 1px solid var(--soft-border); }
+
+    /* ========== قسم الاختبار ========== */
+    .quiz-section {
+      background: var(--paper); border-radius: 40px; padding: 28px 30px; margin: 40px 0;
+      border: 1px solid var(--soft-border); box-shadow: 0 15px 25px -10px rgba(0,0,0,0.05);
+    }
+    .quiz-question { font-weight: 700; margin: 20px 0 10px; }
+    .quiz-options label {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--bg-light);
+      border-radius: 60px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; border: 1px solid var(--soft-border);
+    }
+    .quiz-options label:hover { background: var(--primary-light); color: white; transform: translateX(-6px); }
+    .quiz-feedback { margin-top: 15px; font-weight: 600; color: var(--primary); }
+
+    .ztona-box {
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(239,68,68,0.08));
+      padding: 24px 30px; border-radius: 40px; margin: 30px 0; border-right: 6px solid var(--accent-gold); position: relative;
+    }
+    .ztona-box::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3));
+      background-size: 200% 200%; border-radius: 43px; z-index: -1; opacity: 0.5; animation: neonMove 3s linear infinite;
+    }
+
+    /* ========== الفوتر ========== */
+    .footer-main { background: #0f0800; border-top: 3px solid var(--accent-gold); padding: 48px 24px 28px; margin-top: 40px; }
+    .footer-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .footer-brand-name {
+      font-family: 'Cairo', sans-serif; font-size: 42px; font-weight: 900; letter-spacing: 6px;
+      background: linear-gradient(90deg, #f97316, #fbbf24, #ef4444, #f97316); background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: brandShine 4s linear infinite; display: inline-block;
+    }
+    .footer-tagline { color: #9f8f7b; margin-bottom: 20px; }
+    .footer-divider { height: 1px; background: linear-gradient(90deg, transparent, #f97316, transparent); margin: 28px 0; }
+    .footer-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .footer-btn {
+      background: #2a1a00; color: white; padding: 12px 28px; border-radius: 60px; text-decoration: none;
+      font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; border: 1px solid transparent;
+    }
+    .footer-btn:hover { background: var(--primary); transform: translateY(-4px) scale(1.02); border-color: var(--accent-gold); }
+    .footer-copy { color: #b9a89b; margin-top: 30px; font-size: 14px; }
+
+    /* ========== تجاوب ========== */
+    @media (max-width: 640px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 28px; }
+      .formula-box { font-size: 18px; padding: 16px 20px; }
+    }
+    .illustration { max-width: 100%; border-radius: 24px; margin: 20px 0; border: 1px solid var(--soft-border); }
+
+    /* Special formula inline styling */
+    .formula-inline {
+      display: inline-block;
+      background: rgba(224,90,0,0.1);
+      border: 1px solid rgba(224,90,0,0.3);
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <span class="brand-name">『 ÄḶ.ḊЁḶṚ 』<br>&<br>​『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+  <div class="brand-line"></div>
+</div>
+
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-badge">⚡ مًرجّعٌ آلَفَيَزيَآء آلُكَهْرَبيَة · ثًآنِوٌيَهّ عٌآمًهّ 2026</div>
+  <h1 class="cover-title">
+    <span class="orange"> آلُفَـيَزيَـآء  آلَکْهّـربًـيَـهّ </span>
+    <hr> 
+    <span class="red">𝐸𝐿𝑒𝑐𝑡𝑟𝑖𝑐𝑎𝑙  𝑝ℎ𝑦𝑠𝑖𝑐𝑠</span>
+    <span class="small">
+      · آلُتيَآر · آلُجَهْد · آلُمُقَآوَمَة
+      · كيَرشُوفَ · آلَآلَآتٌ · آلُمُحَوِّلَآتٌ
+      · آلُتيَآر آلُمُتَرَدِّد
+    </span>
+  </h1>     
+</div>
+
+<div class="top-bar">
+  <div style="display:flex;flex:1;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div style="position:relative;flex:3;">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="ابحث عن أي مصطلح... (تيار، مقاومة، أوم، كيرشوف، محول...)" />
+        <button id="searchBtn">🔍 بًحًثً</button>
+      </div>
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+    <button class="dark-toggle" id="darkModeToggle">🌙 وٌضعٌ لَيَلَيَ</button>
+  </div>
+</div>
+
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="toc-wrap">
+  <div class="container">
+    <div class="toc-title">📃 فَهْرَسٌ آلُأَبْوَآبٌ</div>
+    <ul class="cards-gallery">
+      <li><a href="#ch1" style="border-left:6px solid #f97316;">⚡ 1. أَسَآسيَآتٌ آلُكَهْرَبَآء</a></li>
+      <li><a href="#ch2" style="border-left:6px solid #fbbf24;">🔗 2. قَوَآنيَنٌ كيَرشُوفَ</a></li>
+      <li><a href="#ch3" style="border-left:6px solid #ef4444;">🔧 3. أَجْهِزَةٌ آلُقيَآسٌ</a></li>
+      <li><a href="#ch4" style="border-left:6px solid #fb923c;">🔄 4. آلُمُحَوِّلٌ آلُكَهْرَبيَ</a></li>
+      <li><a href="#ch5" style="border-left:6px solid #fbbf24;">🌀 5. آلُتيَآر آلُمُتَرَدِّد (AC)</a></li>
+      <li><a href="#ch6" style="border-left:6px solid #ef4444;">🧲 6. آلُمَجَآلٌ آلُمَغْنَاطيَسيَ وآلُحَثٌّ</a></li>
+      <li><a href="#ch7" style="border-left:6px solid #f97316;">⚙️ 7. آلُمُحَرِّكٌ وآلُدِّيَنَامُو</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ========== الفصل الأول: أساسيات الكهرباء ========== -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-header">
+      <div class="chapter-icon">⚡</div>
+      <h2 class="chapter-title" style="color:#f97316;">أَسَآسيَآتٌ آلُكَهْرَبَآء</h2>
+    </div>
+    <div class="pullquote">
+      ⚡ الأساس في الفيزياء الكهربية هو "الإلكترون". كل شيء في الكهرباء (تيار، جهد، مقاومة) يرجع لحركة الإلكترونات داخل الموصلات. فهم العلاقة بينهم هو قلب المنهج كله.
+    </div>
+
+    <h3>١. التيار الكهربي (Electric Current)</h3>
+    <p>هو تدفق (فيض) الشحنات الكهربية (الإلكترونات) عبر موصل.</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔴 الاتجاه التقليدي (الاصطلاحي)</h4>
+        <p>من القطب الموجب إلى القطب السالب خارج المصدر. هذا هو الاتجاه الذي نستخدمه في حل المسائل.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔵 الاتجاه الفعلي (الإلكتروني)</h4>
+        <p>حركة الإلكترونات من القطب السالب إلى القطب الموجب (عكس الاتجاه التقليدي).</p>
+      </div>
+    </div>
+    <p><strong>شدة التيار (I):</strong> هي كمية الشحنة (Q) التي تعبر مقطعاً من موصل في زمن قدره ثانية واحدة.</p>
+    <div class="formula-box">I = Q / t = (n · e) / t</div>
+    <p style="text-align:center;color:var(--muted);margin-top:-15px;margin-bottom:20px;">حيث n = عدد الإلكترونات ، e = شحنة الإلكترون (1.6 × 10⁻¹⁹ كولوم)</p>
+
+    <h3>٢. فرق الجهد الكهربي (Electric Potential Difference)</h3>
+    <p>لكي يتحرك التيار، يحتاج إلى "قوة" تدفعه، تمامًا كما يحتاج الماء إلى ضغط.</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📖 التعريف</h4>
+        <p>فرق الجهد المبذول (W) هو الشغل اللازم لنقل شحنة قدرها (1) كولوم بين نقطتين.</p>
+      </div>
+      <div class="bio-card">
+        <h4>💡 القوة الدافعة (V<sub>B</sub>)</h4>
+        <p>هي الشغل الكلي المبذول لنقل الشحنة داخل وخارج المصدر (البطارية). تُقاس بالفولت.</p>
+      </div>
+    </div>
+    <div class="formula-box">V = W / Q</div>
+
+    <h3>٣. المقاومة الكهربية (Electric Resistance)</h3>
+    <p>هي المعاقمة التي تلقاها الشحنات أثناء مرورها في الموصل بسبب تصادم الإلكترونات مع ذرات المادة.</p>
+    <p><strong>قانون أوم:</strong> عند ثبوت درجة الحرارة، تتناسب شدة التيار طردياً مع فرق الجهد.</p>
+    <div class="formula-box">V = I × R</div>
+    <h4>العوامل المؤثرة على المقاومة (R):</h4>
+    <table class="table-bio">
+      <tr><th>العامل</th><th>العلاقة</th><th>التفسير</th></tr>
+      <tr><td>طول الموصل (L)</td><td>طردي</td><td>كلما زاد الطول، زادت المصادمات</td></tr>
+      <tr><td>مساحة المقطع (A)</td><td>عكسي</td><td>مقطع أوسع = ممر أكبر للإلكترونات</td></tr>
+      <tr><td>نوع المادة (ρ<sub>e</sub>)</td><td>يعبر عنها</td><td>كل مادة لها مقاومة نوعية مميزة</td></tr>
+      <tr><td>درجة الحرارة</td><td>طردي (للفلزات)</td><td>الحرارة تزيد اهتزاز الذرات فتعيق الإلكترونات</td></tr>
+    </table>
+
+    <h3>٤. المقاومة النوعية والتوصيلية</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🧪 المقاومة النوعية (ρ<sub>e</sub>)</h4>
+        <p>صفة مميزة للمادة، تتوقف فقط على نوع المادة ودرجة الحرارة. وحدتها: أوم·متر.</p>
+        <div class="formula-box" style="font-size:18px;padding:12px;">ρ<sub>e</sub> = R·A / L</div>
+      </div>
+      <div class="bio-card">
+        <h4>⚡ التوصيلية الكهربية (σ)</h4>
+        <p>هي مقلوب المقاومة النوعية. تعبر عن مدى سماحية المادة بمرور التيار. كلما زادت التوصيلية كلما كانت المادة موصلاً أفضل.</p>
+        <div class="formula-box" style="font-size:18px;padding:12px;">σ = 1 / ρ<sub>e</sub></div>
+      </div>
+    </div>
+
+    <h3>٥. توصيل المقاومات (التوالي والتوازي)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔴 التوصيل على التوالي</h4>
+        <p><strong>الهدف:</strong> الحصول على مقاومة كبيرة. الجهد يتوزع، التيار ثابت.</p>
+        <div class="formula-box" style="font-size:16px;padding:10px;">R<sub>eq</sub> = R₁ + R₂ + R₃</div>
+      </div>
+      <div class="bio-card">
+        <h4>🟢 التوصيل على التوازي</h4>
+        <p><strong>الهدف:</strong> الحصول على مقاومة صغيرة. الجهد ثابت، التيار يتوزع.</p>
+        <div class="formula-box" style="font-size:16px;padding:10px;">1/R<sub>eq</sub> = 1/R₁ + 1/R₂ + 1/R₃</div>
+      </div>
+    </div>
+
+    <h3>٦. الدائرة المغلقة (قانون أوم للدائرة الكاملة)</h3>
+    <p>البطارية الحقيقية ليست مثالية — لديها مقاومة داخلية (r). لذلك فرق الجهد على طرفيها يقل بمجرد سحب تيار.</p>
+    <div class="formula-box">I = V<sub>B</sub> / (R<sub>ext</sub> + r)</div>
+    <p style="text-align:center;color:var(--muted);margin-top:-15px;margin-bottom:20px;">فرق الجهد الفعلي على طرفي البطارية = V<sub>B</sub> − I·r</p>
+
+    <h3>٧. القدرة الكهربية والطاقة</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>💡 القدرة (P<sub>w</sub>)</h4>
+        <p>معدل استهلاك الطاقة الكهربية. تُقاس بالواط (Watt).</p>
+        <div class="formula-box" style="font-size:16px;padding:10px;">P = VI = I²R = V²/R</div>
+      </div>
+      <div class="bio-card">
+        <h4>🔥 تركة مهمة</h4>
+        <p>عند مقارنة إضاءة المصابيح:<br>
+        <strong>توالي:</strong> نستخدم I²R (التيار ثابت)<br>
+        <strong>توازي:</strong> نستخدم V²/R (الجهد ثابت)<br>
+        في التوازي: مقاومة أكبر = إضاءة أقل!</p>
+      </div>
+    </div>
+
+    <div class="ztona-box">
+      <strong>⚡ زتونة الأساسيات (حفظ سريع):</strong><br>
+      • التيار I = Q/t (أمبير = كولوم/ثانية)<br>
+      • فرق الجهد V = W/Q (فولت = جول/كولوم)<br>
+      • قانون أوم: V = I × R<br>
+      • المقاومة النوعية: ρ = RA/L | التوصيلية: σ = 1/ρ<br>
+      • توالي: R<sub>eq</sub> = R₁+R₂+R₃ | توازي: 1/R<sub>eq</sub> = 1/R₁+1/R₂+1/R₃<br>
+      • الدائرة المغلقة: I = V<sub>B</sub>/(R+r) | V<sub>terminal</sub> = V<sub>B</sub> − Ir<br>
+      • القدرة: P = VI = I²R = V²/R (واط)
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – الأساسيات (10 أسئلة)</h3>
+      <div id="quiz1"></div>
+      <button class="dark-toggle" id="checkQuiz1" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz1Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== الفصل الثاني: قوانين كيرشوف ========== -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-header">
+      <div class="chapter-icon">🔗</div>
+      <h2 class="chapter-title" style="color:#fbbf24;">قَوَآنيَنٌ كيَرشُوفَ</h2>
+    </div>
+    <div class="pullquote">
+      🔗 قوانين كيرشوف هي الأداة الأقوى لحل الدوائر الكهربية المعقدة التي لا يمكن حلها بتبسيط المقاومات (توالي وتوازي)، أو بقانون أوم العادي.
+    </div>
+
+    <h3>١. قانون كيرشوف الأول (KCL - قانون التيار)</h3>
+    <p>يُعرف بـ "قانون العقدة" أو "قانون حفظ الشحنة". عند أي نقطة (عقدة) في دائرة مغلقة، مجموع التيارات الداخلة يساوي مجموع التيارات الخارجة منها.</p>
+    <div class="formula-box">ΣI<sub>in</sub> = ΣI<sub>out</sub> &nbsp;&nbsp; أو &nbsp;&nbsp; ΣI = 0</div>
+    <p><strong>متى نستخدمه؟</strong> عند أي نقطة تفرع (تجمع أسلاك أو أكثر).</p>
+
+    <h3>٢. قانون كيرشوف الثاني (KVL - قانون الجهد)</h3>
+    <p>يُعرف بـ "قانون المسار المغلق". في أي مسار مغلق داخل الدائرة، مجموع الجهود (ΣV<sub>B</sub>) يساوي مجموع فروق الجهد على المقاومات (ΣIR).</p>
+    <div class="formula-box">ΣV<sub>B</sub> = ΣIR &nbsp;&nbsp; أو &nbsp;&nbsp; ΣΔV = 0</div>
+
+    <h3>٣. "ورشة" حل مسائل كيرشوف (الخطوات العملية)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>الخطوة الأولى: تحديد التيارات</h4>
+        <p>افرض اتجاهات للتيارات (I₁, I₂, I₃) في كل فرع إذا لم تكن موجودة. طبق قانون كيرشوف الأول عند العقدة لتكوين معادلة واحدة (مثلاً: I₁ + I₂ = I₃).</p>
+      </div>
+      <div class="bio-card">
+        <h4>الخطوة الثانية: تحديد المسارات (Loops)</h4>
+        <p>اختر مسارين مغلقين داخل الدائرة. حدد حركة افتراضية لكل مسار (مع عقارب الساعة أو عكسها).</p>
+      </div>
+      <div class="bio-card">
+        <h4>الخطوة الثالثة: تطبيق KVL (قواعد الإشارات)</h4>
+        <ul>
+          <li>إذا خرجت من القطب الموجب للبطارية → (+V<sub>B</sub>). إذا خرجت من السالب → (−V<sub>B</sub>).</li>
+          <li>إذا كان اتجاه مسارك مع اتجاه التيار في المقاومة → اطرح (−IR). إذا كان عكسه → أضف (+IR).</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>الخطوة الرابعة: الحل الرياضي</h4>
+        <p>ستكون لديك 3 معادلات بـ 3 مجاهيل. رتبها بالصيغة: A·I₁ + B·I₂ + C·I₃ = Constant. استخدم الآلة الحاسبة (Mode 5-2) للحصول على النتائج.</p>
+      </div>
+    </div>
+
+    <h4>ملاحظات مهمة:</h4>
+    <ul style="margin-right:20px;line-height:2.2;">
+      <li>إذا خرجت قيمة التيار سالبة، فهذا يعني أن الاتجاه الحقيقي للتيار عكس الاتجاه الذي افترضته في البداية.</li>
+      <li>لا تنس أن المقاومة الداخلية للبطارية (r) تُعامل معاملة المقاومة العادية وتُجمع مع مقاومات الفرع الخاص بها.</li>
+    </ul>
+
+    <div class="ztona-box">
+      <strong>🔗 زتونة كيرشوف (حفظ سريع):</strong><br>
+      • KCL (العقدة): ΣI<sub>in</sub> = ΣI<sub>out</sub> (حفظ الشحنة)<br>
+      • KVL (المسار): ΣV<sub>B</sub> = ΣIR (حفظ الطاقة)<br>
+      • البطارية: اخرج من + فـ (+)، اخرج من − فـ (−)<br>
+      • المقاومة: مع التيار فـ (−IR)، ضد التيار فـ (+IR)<br>
+      • الحل: 3 معادلات × 3 مجاهيل → Mode 5-2 في الآلة
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – كيرشوف (8 أسئلة)</h3>
+      <div id="quiz2"></div>
+      <button class="dark-toggle" id="checkQuiz2" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz2Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== الفصل الثالث: أجهزة القياس ========== -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-header">
+      <div class="chapter-icon">🔧</div>
+      <h2 class="chapter-title" style="color:#ef4444;">أَجْهِزَةٌ آلُقيَآسٌ آلُكَهْرَبيَة</h2>
+    </div>
+    <div class="pullquote">
+      🔧 أجهزة القياس الكهربي تنقسم إلى: أجهزة تناظرية (مؤشر) وأجهزة رقمية. الامتحان يركز على التناظرية لأنها تعتمد على الفيزياء التي درسناها في الفصل.
+    </div>
+
+    <h3>١. الجلفانومتر الحساس (Moving Coil Galvanometer)</h3>
+    <p>هو الجهاز الأم. منه ينشأ باقي الأجهزة. الوظيفة: قياس تيارات صغيرة جداً وتحديد اتجاهها.</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>⚙️ فكرة العمل</h4>
+        <p>عزم الازدواج المغناطيسي المؤثر على الملف يساوي عزم النابض. الملف يدور والمؤشر ينحرف بزاوية 90° دائماً بحد أقصى ← قياس تيار فقط.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔢 القانون الأساسي</h4>
+        <p>الانحراف يتناسب مع شدة التيار. الزاوية القصوى (90°) تقابل تيار الحد الكامل للجهاز (I<sub>g</sub>).</p>
+        <p><strong>ملاحظة:</strong> لا يقيس فرق الجهد مباشرة، فقط التيار.</p>
+      </div>
+    </div>
+
+    <h3>٢. الأميتر (Ammeter)</h3>
+    <p>يقيس شدة التيار. يوصل على <strong>التوالي</strong> مع الدائرة. مقاومته صغيرة جداً.</p>
+    <div class="formula-box">R<sub>s</sub> = (I<sub>g</sub> · R<sub>g</sub>) / (I − I<sub>g</sub>)</div>
+    <p style="text-align:center;color:var(--muted);margin-top:-15px;margin-bottom:20px;">R<sub>s</sub> = مقاومة المجزئ (شنت) | I = التيار الجديد المراد قياسه</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>وظيفة المجزئ (Shunt)</h4>
+        <ul>
+          <li>حماية ملف الجلفانومتر من الاحتراق</li>
+          <li>زيادة مدى الجهاز لقياس تيارات أكبر</li>
+          <li>تقليل المقاومة الكلية للجهاز فلا يؤثر على تيار الدائرة</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>⚠️ قاعدة التوصيل</h4>
+        <p><strong>الأميتر يوصل دائماً على التوالي</strong> مع العنصر المراد قياس التيار فيه. أبداً لا يوصل على التوازي (سيحترق لأن مقاومته صغيرة جداً).</p>
+      </div>
+    </div>
+
+    <h3>٣. الفولتميتر (Voltmeter)</h3>
+    <p>يقيس فرق الجهد. يوصل على <strong>التوازي</strong> مع العنصر المراد قياسه. مقاومته كبيرة جداً.</p>
+    <div class="formula-box">R<sub>m</sub> = (V − V<sub>g</sub>) / I<sub>g</sub></div>
+    <p style="text-align:center;color:var(--muted);margin-top:-15px;margin-bottom:20px;">R<sub>m</sub> = مقاومة الضاعف | V = فرق الجهد الجديد المراد قياسه</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>وظيفة الضاعف (Multiplier)</h4>
+        <ul>
+          <li>حماية ملف الجلفانومتر من الاحتراق</li>
+          <li>زيادة مدى الجهاز لقياس فروق جهد أكبر</li>
+          <li>زيادة المقاومة الكلية للجهاز فلا يسحب تياراً كبيراً من الدائرة</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>⚠️ قاعدة التوصيل</h4>
+        <p><strong>الفولتميتر يوصل دائماً على التوازي</strong> مع العنصر المراد قياس الجهد عليه. أبداً لا يوصل على التوالي.</p>
+      </div>
+    </div>
+
+    <h3>٤. الأوميتر (Ohmmeter)</h3>
+    <p>يقيس المقاومة المجهولة (R<sub>x</sub>).</p>
+    <div class="formula-box">I = V<sub>B</sub> / (ΣR) &nbsp;&nbsp;حيث&nbsp;&nbsp; I = R<sub>device</sub> / (R<sub>device</sub> + R<sub>x</sub>) × I<sub>g</sub></div>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔑 فكرة العمل</h4>
+        <p>يعتمد على قانون أوم للدائرة المغلقة: (I = V<sub>B</sub>/ΣR). توجد علاقة عكسية بين شدة التيار والمقاومة الكلية. <strong>التدريج:</strong> غير منتظم وعكس مسار الانحراف (لأن التيار يتناسب عكسياً مع المقاومة).</p>
+      </div>
+      <div class="bio-card">
+        <h4>📐 الأوميتر أسرع!</h4>
+        <p>بطريقة الأسرع: لو المؤشر انحرف لـ 1/3 فهذا يعني أن المقاومة الكلية = 3 أمثال مقاومة الجهاز الكاملة. إذاً المقاومة المجهولة = 2 × مقاومة الجهاز الكاملة.</p>
+      </div>
+    </div>
+
+    <h4>ملخص القوانين الأساسية:</h4>
+    <table class="table-bio">
+      <tr><th>الجهاز</th><th>التوصيل</th><th>القانون</th><th>الهدف</th></tr>
+      <tr><td>الأميتر</td><td>توالي</td><td>R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I − I<sub>g</sub>)</td><td>قياس شدة تيار عالية</td></tr>
+      <tr><td>الفولتميتر</td><td>توازي</td><td>R<sub>m</sub> = (V − V<sub>g</sub>) / I<sub>g</sub></td><td>قياس فرق جهد عالٍ</td></tr>
+      <tr><td>الأوميتر</td><td>توالي</td><td>I = V<sub>B</sub> / (R<sub>device</sub> + R<sub>x</sub>)</td><td>قياس مقاومة مجهولة</td></tr>
+    </table>
+
+    <div class="ztona-box">
+      <strong>🔧 زتونة أجهزة القياس (حفظ سريع):</strong><br>
+      • الجلفانومتر = الأصل. يقيس تيار فقط. ينحرف مؤشره بزاوية 90° عند تيار الحد I<sub>g</sub>.<br>
+      • الأميتر = جلفانومتر + مجزئ (توالي). مقاومة صغيرة. يوصل على التوالي.<br>
+      • الفولتميتر = جلفانومتر + ضاعف (توازي). مقاومة كبيرة. يوصل على التوازي.<br>
+      • الأوميتر = علاقة عكسية (تيار ↑ = مقاومة ↓). تدريجه غير منتظم. المقاومة الكاملة = وسط المقياس.<br>
+      • <strong>الأوميتر في الامتحانات:</strong> احذر من زاوية انحراف الأوميتر وتغيير المقياس!
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – أجهزة القياس (8 أسئلة)</h3>
+      <div id="quiz3"></div>
+      <button class="dark-toggle" id="checkQuiz3" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz3Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== الفصل الرابع: المحول الكهربي ========== -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-header">
+      <div class="chapter-icon">🔄</div>
+      <h2 class="chapter-title" style="color:#fb923c;">آلُمُحَوِّلٌ آلُكَهْرَبيَ</h2>
+    </div>
+    <div class="pullquote">
+      🔄 المحول الكهربي هو الجهاز المسؤول عن نقل الطاقة الكهربية من أماكن التوليد إلى البيوت والمصانع. وفكرته عبارة عن "سحر تحويل الجهد".
+    </div>
+
+    <h3>١. الوظيفة وفكرة العمل</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>⚙️ الوظيفة</h4>
+        <p>رفع أو خفض الجهد الكهربي (المتردد فقط). لأنه يعمل بالتيار المتردد الذي يولد فيضاً متغيراً مستمراً، مما يحفز قوة دافعة كهربية دائماً.</p>
+      </div>
+      <div class="bio-card">
+        <h4>💡 ملاحظة فائقة الأهمية</h4>
+        <p>المحول لا يعمل مع التيار المستمر (DC) لأن التيار الثابت ينتج فيضاً ثابتاً فلا تتولد قوة دافعة مستحثة. المحول يحتاج فيضاً <strong>متغيراً</strong>.</p>
+      </div>
+    </div>
+
+    <h3>٢. التركيب</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔵 الملف الابتدائي (P)</h4>
+        <p>يتصل بمصدر الجهد الجهد الداخل (الدخل). يولد المجال المغناطيسي المتغير في القلب.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔴 الملف الثانوي (S)</h4>
+        <p>يتصل بالجهاز المراد تشغيله (الخرج). يُستحث فيه جهد بسبب تغير الفيض في القلب.</p>
+      </div>
+      <div class="bio-card">
+        <h4>⚫ القلب الحديدي</h4>
+        <p>مصنوع من الحديد المطواع السيليكوني المقسم لشرائح عازلة (لتقليل التيارات الدوامية وزيادة الكفاءة).</p>
+      </div>
+    </div>
+
+    <h3>٣. أنواع المحولات وقوانينها</h3>
+    <p>يُحدد نوع المحول بناءً على عدد اللفات (N):</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>⬆️ محول رافع للجهد (N<sub>s</sub> > N<sub>p</sub>)</h4>
+        <p>الجهد يرفع — عدد لفات الثانوي أكبر — التيار الثانوي أصغر.</p>
+      </div>
+      <div class="bio-card">
+        <h4>⬇️ محول خافض للجهد (N<sub>s</sub> < N<sub>p</sub>)</h4>
+        <p>الجهد ينخفض — عدد لفات الثانوي أصغر — التيار الثانوي أكبر.</p>
+      </div>
+    </div>
+
+    <h4>للمحول المثالي (كفاءة 100%):</h4>
+    <div class="formula-box">V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> = I<sub>p</sub>/I<sub>s</sub></div>
+    <p>علاقة الجهد واللفات: <strong>طردية</strong>. علاقة الجهد والتيار: <strong>عكسية</strong>.</p>
+
+    <h3>٤. الكفاءة (المحول غير المثالي)</h3>
+    <div class="formula-box">η = (V<sub>s</sub> · I<sub>s</sub>) / (V<sub>p</sub> · I<sub>p</sub>) × 100% = P<sub>خرج</sub>/P<sub>دخل</sub> × 100%</div>
+
+    <h3>٥. أسباب فقد الطاقة وكيفية تقليلها</h3>
+    <table class="table-bio">
+      <tr><th>السبب</th><th>كيفية التقليل</th></tr>
+      <tr><td>فقد الطاقة الحرارية في التيارات الدوامية</td><td>تقسيم القلب لشرائح رقيقة معزولة</td></tr>
+      <tr><td>فقد الطاقة الحرارية في الأسلاك (I²R)</td><td>استخدام أسلاك سميكة ذات مقاومة منخفضة</td></tr>
+      <tr><td>فقد ناجم عن تشبع القلب الحديدي</td><td>اختيار مادة مناسبة للقلب (هيستيريس)</td></tr>
+      <tr><td>تسرب خطوط الفيض خارج القلب</td><td>توضع الملف الابتدائي والثانوي داخل القلب</td></tr>
+    </table>
+
+    <h3>٦. نقل القدرة الكهربية</h3>
+    <p>عند محاولة نقل القدرة الكهربية لمسافات بعيدة، يُستخدم جهد عالٍ جداً لأن رفع الجهد يقلل التيار، مما يقلل الطاقة المفقودة في الأسلاك (P<sub>loss</sub> = I²R).</p>
+    <p>مثال: نقل 1000 واط بـ 10 فولت → تيار = 100 أمبير. نقلها بـ 10000 فولت → تيار = 0.1 أمبير. الفقد يقل بمقدار (1000)² = مليون مرة!</p>
+
+    <div class="ztona-box">
+      <strong>🔄 زتونة المحول (حفظ سريع):</strong><br>
+      • المحول يعمل مع AC فقط (لأنه يحتاج فيضاً متغيراً).<br>
+      • مثالي: V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> = I<sub>p</sub>/I<sub>s</sub><br>
+      • كفاءة η = (V<sub>s</sub>·I<sub>s</sub>)/(V<sub>p</sub>·I<sub>p</sub>) × 100%<br>
+      • رافع: N<sub>s</sub> > N<sub>p</sub> → V<sub>s</sub> > V<sub>p</sub> → I<sub>s</sub> < I<sub>p</sub><br>
+      • نقل القدرة بجهد عالٍ: يقلل التيار → يقلل فقد الطاقة في الأسلاك<br>
+      • الشرائح الحديدية = تقليل التيارات الدوامية (أهم سبب لفقد الطاقة في الامتحانات)
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – المحول الكهربي (8 أسئلة)</h3>
+      <div id="quiz4"></div>
+      <button class="dark-toggle" id="checkQuiz4" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz4Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== الفصل الخامس: التيار المتردد ========== -->
+  <section class="chapter" id="ch5">
+    <div class="chapter-header">
+      <div class="chapter-icon">🌀</div>
+      <h2 class="chapter-title" style="color:#fbbf24;">آلُتيَآر آلُمُتَرَدِّد (AC)</h2>
+    </div>
+    <div class="pullquote">
+      🌀 التيار المتردد هو قلب الفصل الرابع. فكرته الأساسية: كيف تستجيب المكونات المختلفة (المقاومة، الملف، المكثف) لمصدر تيار متردد؟
+    </div>
+
+    <h3>١. الفرق بين التيار المستمر والمتردد</h3>
+    <table class="table-bio">
+      <tr><th>وجه المقارنة</th><th>التيار المستمر (DC)</th><th>التيار المتردد (AC)</th></tr>
+      <tr><td>الشدة والاتجاه</td><td>ثابت الشدة والاتجاه</td><td>متغير الشدة ودوري الاتجاه</td></tr>
+      <tr><td>المصدر</td><td>البطاريات، الخلايا الشمسية</td><td>المولدات (الديناميات)</td></tr>
+      <tr><td>النقل</td><td>مسافات قصيرة فقط</td><td>لمسافات بعيدة بكفاءة</td></tr>
+      <tr><td>التحويل</td><td>صعب التحويل للمتردد</td><td>يتحول للمستمر بسهولة (مقومات)</td></tr>
+      <tr><td>الاستخدام</td><td>الأجهزة الدقيقة، البطاريات</td><td>الشبكة الكهربية العامة (50 هرتز)</td></tr>
+    </table>
+
+    <h3>٢. دوائر التيار المتردد الثلاث الأساسية</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔴 دائرة المقاومة (R فقط)</h4>
+        <p>الجهد والتيار <strong>متوافقان في الطور</strong> (زاوية الطور = 0°).<br>
+        V = V<sub>max</sub> sin(ωt) &nbsp; I = I<sub>max</sub> sin(ωt)<br>
+        الأثر الحراري: تستهلك الطاقة كحرارة دائماً.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🟡 دائرة الملف (L فقط)</h4>
+        <p>الجهد <strong>يسبق</strong> التيار بربع دورة (90°).<br>
+        المفاعلة الحثية: X<sub>L</sub> = 2πfL<br>
+        الملف يخزن الطاقة في مجال مغناطيسي، لا يستهلكها كحرارة.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🟢 دائرة المكثف (C فقط)</h4>
+        <p>التيار <strong>يسبق</strong> الجهد بربع دورة (90°).<br>
+        المفاعلة السعوية: X<sub>C</sub> = 1/(2πfC)<br>
+        المكثف يخزن الطاقة كهربياً، لا يستهلكها كحرارة.</p>
+      </div>
+    </div>
+
+    <h3>٣. دائرة R-L-C المركبة (المعاوقة Z)</h3>
+    <p>عندما نجمع هذه المكونات معاً (مثل دائرة R-L-C)، لا نستطيع جمع المقاومات والمفاعلات عادياً لأن الجهود لا تكون في نفس الاتجاه، بل نستخدم الجمع الاتجاهي:</p>
+    <div class="formula-box">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</div>
+    <div class="formula-box">tan θ = (X<sub>L</sub> − X<sub>C</sub>) / R</div>
+
+    <h3>٤. دائرة الرنين (Resonant Circuit)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🎯 متى يحدث الرنين؟</h4>
+        <p>عندما تتساوى تردد المصدر مع التردد الطبيعي للدائرة، وعندها يكون: X<sub>L</sub> = X<sub>C</sub>. ونتيجة ذلك: المعاوقة الكلية (Z) = R فقط (أقل ما يمكن) ← شدة التيار أقصى قيمة.</p>
+      </div>
+      <div class="bio-card">
+        <h4>📡 قانون تردد الرنين</h4>
+        <div class="formula-box" style="font-size:18px;padding:12px;">f = 1 / (2π√LC)</div>
+        <p>تُستخدم في أجهزة الراديو والتلفزيون لاستقبال محطة معينة.</p>
+      </div>
+    </div>
+
+    <h3>٥. الأميتر الحراري (Hot Wire Ammeter)</h3>
+    <p>جهاز يقيس قيمة AC و DC بدقة. يعتمد على الأثر الحراري (تمدد سلك بسبب التسخين).</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>⚙️ أساس العمل</h4>
+        <p>السلك يسخن بسبب التيار (Q = I²Rt). يتمدد ويتدلى السلك. خيط الحرير يشد المؤشر ليتحرك على التدريج.</p>
+      </div>
+      <div class="bio-card">
+        <h4>📊 مميزات وعيوب</h4>
+        <p><strong>ميزة:</strong> يقيس القيمة الفعالة (I<sub>eff</sub>) للتيار المتردد.<br>
+        <strong>عيب:</strong> تدريجه غير منتظم (لأن الحرارة ∝ I²) ← يبدأ ببطء من الصفر.</p>
+      </div>
+    </div>
+
+    <h3>٦. القيم المختلفة لـ emf في الديناميو</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>القيمة العظمى (emf<sub>max</sub>)</h4>
+        <p>emf<sub>max</sub> = NBAω (عندما θ = 90° مع المجال)</p>
+      </div>
+      <div class="bio-card">
+        <h4>القيمة اللحظية (emf<sub>inst</sub>)</h4>
+        <p>emf<sub>inst</sub> = emf<sub>max</sub> × sin θ</p>
+      </div>
+      <div class="bio-card">
+        <h4>القيمة الفعالة (emf<sub>eff</sub>)</h4>
+        <p>emf<sub>eff</sub> = emf<sub>max</sub> / √2 ≈ 0.707 × emf<sub>max</sub></p>
+      </div>
+      <div class="bio-card">
+        <h4>القيمة المتوسطة (emf<sub>avg</sub>)</h4>
+        <p>emf<sub>avg</sub> = 2 × emf<sub>max</sub> / π (خلال نصف دورة)</p>
+      </div>
+    </div>
+
+    <h3>٧. الدائرة المهتزة والرنين</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔌 الدائرة المهتزة (LC)</h4>
+        <p>تتكون من مكثف وملف. تتبادل الطاقة بينهما (كهربائية ↔ مغناطيسية) بتردد طبيعي. بدون مقاومة: تهتز إلى الأبد. بوجود R: تخمد تدريجياً.</p>
+      </div>
+      <div class="bio-card">
+        <h4>📻 دائرة الرنين (RLC)</h4>
+        <p>هي "العمود الفقري" لأجهزة الاستقبال. عند X<sub>L</sub> = X<sub>C</sub>: Z أدنى قيمة = R. التيار أقصى قيمة. استخدام: اختيار المحطة المطلوبة في الراديو.</p>
+      </div>
+    </div>
+
+    <div class="ztona-box">
+      <strong>🌀 زتونة التيار المتردد (حفظ سريع):</strong><br>
+      • AC: متغير الشدة والاتجاه، دوري، من الديناميات.<br>
+      • R: الجهد والتيار متوافقان (θ = 0°). يستهلك طاقة حرارية.<br>
+      • L: الجهد يسبق التيار بـ 90°. X<sub>L</sub> = 2πfL. يخزن طاقة مغناطيسية.<br>
+      • C: التيار يسبق الجهد بـ 90°. X<sub>C</sub> = 1/(2πfC). يخزن طاقة كهربية.<br>
+      • RLC: Z = √(R² + (X<sub>L</sub>−X<sub>C</sub>)²)<br>
+      • الرنين: X<sub>L</sub> = X<sub>C</sub> → f = 1/(2π√LC) → Z = R (أدنى) → I (أقصى)<br>
+      • القيمة الفعالة = القيمة العظمى / √2 ≈ 0.707 × القيمة العظمى
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – التيار المتردد (10 أسئلة)</h3>
+      <div id="quiz5"></div>
+      <button class="dark-toggle" id="checkQuiz5" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz5Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== الفصل السادس: المجال المغناطيسي والحث ========== -->
+  <section class="chapter" id="ch6">
+    <div class="chapter-header">
+      <div class="chapter-icon">🧲</div>
+      <h2 class="chapter-title" style="color:#ef4444;">آلُمَجَآلٌ آلُمَغْنَاطيَسيَ وَآلُحَثٌّ</h2>
+    </div>
+    <div class="pullquote">
+      🧲 الفصل الثالث كله يدور حول فكرة واحدة: كيف تنشأ القوة الدافعة الكهربية (emf) باستخدام مغناطيس؟ وكيف يولد التيار مجالاً مغناطيسياً؟ العلاقة بينهم هي قلب الكهرومغناطيسية.
+    </div>
+
+    <h3>١. الفيض المغناطيسي</h3>
+    <p>يُحسب الفيض المغناطيسي (Φ<sub>m</sub>) من العلاقة:</p>
+    <div class="formula-box">Φ<sub>m</sub> = B · A · sin θ</div>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📐 حالات الزاوية المهمة</h4>
+        <ul>
+          <li><strong>θ = 90°</strong> (ملف عمودي على خطوط المجال): Φ = BA (أعظمي)</li>
+          <li><strong>θ = 0°</strong> (ملف موازٍ لخطوط المجال): Φ = 0 (ينعدم)</li>
+          <li><strong>زاوية عامة:</strong> Φ = BA sin θ</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>📏 الوحدات</h4>
+        <ul>
+          <li>الفيض (Φ): ويبر (Wb = T·m²)</li>
+          <li>كثافة الفيض (B): تسلا (T)</li>
+          <li>المساحة (A): متر مربع (m²)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>٢. قانون فاراداي وأنواع القوى الدافعة المستحثة</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📡 القوة الدافعة في الملفات (فاراداي)</h4>
+        <p>تنتج عندما يتغير الفيض المغناطيسي في الملف مع الزمن.</p>
+        <div class="formula-box" style="font-size:16px;padding:10px;">emf = −N · ΔΦ<sub>m</sub>/Δt</div>
+      </div>
+      <div class="bio-card">
+        <h4>🔌 الحث المتبادل</h4>
+        <p>يحصل بين ملفين (ابتدائي وثانوي). تغيير التيار في الابتدائي يولد emf في الثانوي.</p>
+        <div class="formula-box" style="font-size:16px;padding:10px;">emf₂ = −M · ΔI₁/Δt</div>
+      </div>
+      <div class="bio-card">
+        <h4>🌀 الحث الذاتي</h4>
+        <p>يحصل في ملف واحد. عندما يتغير التيار فيه، الملف يولد emf عكسية في نفسه.</p>
+        <div class="formula-box" style="font-size:16px;padding:10px;">emf = −L · ΔI/Δt</div>
+      </div>
+      <div class="bio-card">
+        <h4>⚡ القوة الدافعة في الأسلاك المستقيمة</h4>
+        <p>لما سلك مستقيم يتحرك في مجال مغناطيسي.</p>
+        <div class="formula-box" style="font-size:16px;padding:10px;">emf = −BLv · sin θ</div>
+      </div>
+    </div>
+
+    <h3>٣. قاعدة لنز (قاعدة الإشارة السالبة)</h3>
+    <p>التيار المستحث يسعى دائماً لمقاومة التغيير الذي أوجده. إذا زاد المجال، يولد الملف تياراً يعاكسه، وإذا انعدم، يولد تياراً يحاول المحافظة عليه.</p>
+
+    <h3>٤. التيارات الدوامية (Eddy Currents)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🌀 المفهوم</h4>
+        <p>تيارات كهربية مستحثة تتولد في القطع المعدنية المصمتة عندما تتعرض لفيض مغناطيسي متغير. تسمى "دوامية" لأنها تسلك في مسارات مغلقة داخل قطعة المعدن.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔥 الأضرار والحلول</h4>
+        <p><strong>الضرر:</strong> تحول طاقة كهربية إلى حرارة كبيرة وتضعف كفاءة الأجهزة.<br>
+        <strong>الحل:</strong> تقسيم القلب المعدني إلى شرائح رقيقة معزولة (الحديد الصواني) لتقليل التيارات الدوامية.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🍳 الاستخدام المفيد</h4>
+        <p>أفران الحث: تستخدم الحرارة العالية الناجمة عن التيارات الدوامية لصهر المعادن. المزية: الصهر يتم بسرعة ونظافة لأن المعدن نفسه يصبح مصدر الحرارة.</p>
+      </div>
+      <div class="bio-card">
+        <h4>📝 تريكة الامتحان</h4>
+        <p>عشان نقلل التيارات الدوامية: نصنع القلب من شرائح رقيقة معزولة. العلة: الشرائح تضيق مسار التيار الدوامي وترفع مقاومته فتقل شدته وبالتالي تقل الحرارة.</p>
+      </div>
+    </div>
+
+    <h3>٥. المجال المغناطيسي للتيار الكهربي</h3>
+    <table class="table-bio">
+      <tr><th>الشكل</th><th>القانون</th><th>تحديد الاتجاه</th></tr>
+      <tr><td>سلك مستقيم</td><td>B = μI/(2πd)</td><td>قاعدة اليد اليمنى (الإبهام للتيار، الأصابع للمجال)</td></tr>
+      <tr><td>ملف دائري</td><td>B = μNI/(2r)</td><td>قاعدة اليد اليمنى البريمية (الأصابع للتيار، الإبهام للمجال)</td></tr>
+      <tr><td>ملف لولبي (سولينويد)</td><td>B = μNI/L</td><td>قاعدة أمبير اليمنى (نفس الملف الدائري)</td></tr>
+    </table>
+
+    <h3>٦. القوة المغناطيسية والازدواج</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>⚡ القوة على سلك (F)</h4>
+        <p>F = BIL sin θ<br>
+        B: كثافة الفيض | I: التيار | L: طول السلك في المجال<br>
+        الاتجاه: قاعدة فلمنج اليسرى</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔄 عزم الازدواج (τ)</h4>
+        <p>τ = BIAN sin θ<br>
+        عزم الازدواج أعظم عندما θ = 90° (الملف موازٍ للمجال).<br>
+        عزم الازدواج ينعدم عندما θ = 0° (الملف عمودي على المجال).</p>
+      </div>
+    </div>
+    <div class="formula-box">عزم ثنائي القطب المغناطيسي: m<sub>d</sub> = IAN</div>
+
+    <div class="ztona-box">
+      <strong>🧲 زتونة المجال والحث (حفظ سريع):</strong><br>
+      • الفيض: Φ = BA sin θ (أعظمي عند θ=90°، صفر عند θ=0°)<br>
+      • فاراداي: emf = −NΔΦ/Δt | حث ذاتي: emf = −LΔI/Δt | سلك: emf = −BLv sin θ<br>
+      • لنز: التيار المستحث يعارض سببه دائماً<br>
+      • التيارات الدوامية: فيض متغير → حرارة في المعادن. علاجها: شرائح رقيقة.<br>
+      • سلك: B = μI/2πd | دائري: B = μNI/2r | لولبي: B = μNI/L<br>
+      • القوة على سلك: F = BIL sin θ | عزم الازدواج: τ = BIAN sin θ
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – المجال والحث (8 أسئلة)</h3>
+      <div id="quiz6"></div>
+      <button class="dark-toggle" id="checkQuiz6" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz6Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== الفصل السابع: المحرك والديناميو ========== -->
+  <section class="chapter" id="ch7">
+    <div class="chapter-header">
+      <div class="chapter-icon">⚙️</div>
+      <h2 class="chapter-title" style="color:#f97316;">آلُمُحَرِّكٌ وَآلُدِّيَنَامُو</h2>
+    </div>
+    <div class="pullquote">
+      ⚙️ الديناميو (المولد) يحول حركة إلى كهرباء. المحرك يحول كهرباء إلى حركة. وجهان لعملة واحدة — كلاهما يعمل بنفس المبدأ لكن في اتجاهين معاكسين.
+    </div>
+
+    <h3>١. الديناميو (المولد الكهربي)</h3>
+    <p>وظيفته تحويل الطاقة الميكانيكية (الحركية) إلى طاقة كهربية عن طريق الحث الكهرومغناطيسي.</p>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🏗️ التركيب الأساسي</h4>
+        <ul>
+          <li><strong>مغناطيس قوي</strong> لإنتاج مجال مغناطيسي منتظم.</li>
+          <li><strong>ملف مستطيل (abcd)</strong> من سلك نحاسي معزول بين قطبي المغناطيس.</li>
+          <li><strong>حلقتان معدنيتان</strong> تدوران مع الملف وتتصلان بالملف.</li>
+          <li><strong>فرشتان من الكربون</strong> ثابتتان وتلامسان الحلقتين لنقل التيار.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>⚡ فكرة العمل</h4>
+        <p>عندما يدور الملف، الأسلاك تقطع خطوط الفيض المغناطيسي فتتولد قوة دافعة (emf = BLv sin θ). بما أن الملف يتكون من ضلعين متقابلين، فإن الـ emf الكلية تساوي مجموع القوتين في الضلعين.</p>
+      </div>
+    </div>
+
+    <h4>قانون emf الفوري:</h4>
+    <div class="formula-box">emf<sub>inst</sub> = NBAω sin θ</div>
+
+    <h3>٢. الفرق بين الديناميو العادي والمحرك</h3>
+    <table class="table-bio">
+      <tr><th>الجهاز</th><th>الوظيفة</th><th>القاعدة المستخدمة</th></tr>
+      <tr><td>الديناميو</td><td>حركة → كهرباء</td><td>قاعدة فلمنج اليمنى</td></tr>
+      <tr><td>المحرك</td><td>كهرباء → حركة</td><td>قاعدة فلمنج اليسرى</td></tr>
+    </table>
+
+    <h3>٣. المحرك الكهربي (Motor)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🏗️ التركيب</h4>
+        <ul>
+          <li>مغناطيس قوي لإنتاج المجال.</li>
+          <li>ملف يمر فيه تيار خارجي (بطارية).</li>
+          <li><strong>مقوم أسطواني (نصفي)</strong> عوضاً عن الحلقات الكاملة.</li>
+          <li>فرشتان من الكربون لنقل التيار من البطارية للملف.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>⚙️ فكرة العمل (عزم الازدواج)</h4>
+        <p>عند مرور التيار في الملف داخل المجال المغناطيسي، تتأثر الضلعان الطوليان بقوتين متساويتين في المقدار ومتضادتين في الاتجاه، فتنشأ قوة ازدواج تعمل على إدارة الملف باستمرار.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔄 سر انتظام سرعة المحرك (emf العكسية)</h4>
+        <p>أثناء دوران ملف المحرك، يقطع خطوط الفيض (كأنه ديناميو) فتتولد قوة عكسية (emf). هذه القوة تقلل من التيار الكلي I = (V<sub>B</sub> − emf<sub>back</sub>)/R وهذا يجعل سرعة المحرك تستقر عند قيمة ثابتة.</p>
+      </div>
+      <div class="bio-card">
+        <h4>💪 كيف نزيد قوة المحرك؟</h4>
+        <ul>
+          <li>استخدام عدة ملفات بينها زوايا صغيرة ومتساوية.</li>
+          <li>تقسيم المقوم المعدني لعدد من القطع يساوي ضعف عدد الملفات.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>٤. تحويل AC إلى DC في الديناميو</h3>
+    <p>الديناميو العادي ينتج تياراً متردداً (يغير اتجاهه كل نصف دورة). عشان نحوله لتيار مستمر (DC) في نفس الاتجاه:</p>
+    <ul style="margin-right:20px;line-height:2.2;">
+      <li>نستبدل "الحلقتين المعدنيتين" بـ "مقوم أسطواني" (أسطوانة مقسمة لنصفين معزولين عن بعض).</li>
+      <li>النتيجة: التيار في الدائرة الخارجية يبقى في اتجاه واحد بس، لكنه قيم صغيرة أحياناً. لذلك نستخدم عدة ملفات لتثبيت الشدة.</li>
+    </ul>
+
+    <div class="ztona-box">
+      <strong>⚙️ زتونة المحرك والديناميو (حفظ سريع):</strong><br>
+      • الديناميو: حركة → كهرباء. emf<sub>inst</sub> = NBAω sin θ.<br>
+      • المحرك: كهرباء → حركة. يعمل بعزم الازدواج (τ = BIAN sin θ).<br>
+      • emf العكسية في المحرك: I = (V<sub>B</sub> − emf<sub>back</sub>)/R (تنظم السرعة).<br>
+      • الديناميو العادي → AC. إضافة مقوم أسطواني → DC.<br>
+      • الديناميو: قاعدة اليمنى. المحرك: قاعدة اليسرى.<br>
+      • في المسائل: لو سألك لماذا المحرك ثابت السرعة رغم تغير الجهد أو الحمل؟ الإجابة دائماً = القوة الدافعة المستحثة العكسية.
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – المحرك والديناميو (8 أسئلة)</h3>
+      <div id="quiz7"></div>
+      <button class="dark-toggle" id="checkQuiz7" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz7Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer-main">
+  <div class="footer-inner">
+    <span class="footer-brand-name">『 ÄḶ.ḊЁḶṚ 』<br>& <br>​『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+    <div class="footer-tagline">مرجع الفيزياء الكهربية · المنهج المصري 2026</div>
+    <div class="footer-divider"></div>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201557326736?text=ازيك+يا+『 ÄḶ.ḊЁḶṚ 』+كونت+عايز/ه+حاجه+عن+التطبيق" target="_blank" class="footer-btn">تٌۆآصٍلُ مع 『 ÄḶ.ḊЁḶṚ 』وٌتٌسآبٌ 📨</a>
+      <a href="https://t.me/al_delr_2" target="_blank" class="footer-btn">وٌآصٍلُ مع 『 ÄḶ.ḊЁḶṚ 』تيَليَجٍرآم 📩</a>
+    </div>
+    <br><hr><br>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201221143060?text=ازيك+يا+『 Ḷ.Ö.Ṛ.Ḋ 』+كونت+عايز/ه+حاجه+عن+التطبيق+او+الويب+سايد+بتاع+المواد" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』وٌتٌسِآبً  </a>
+      <a href="https://t.me/hkrroy" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』تٌيَلَيَجّرآمً </a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">جميع الحقوق محفوظة © 2026 لـ <span style="color:#fbbf24;">『 ÄḶ.ḊЁḶṚ 』& 『 Ḷ.Ö.Ṛ.Ḋ 』</span><br>صُمم لمساعدة طلاب علمي فيزياء · كل التوفيق ♥</div>
+  </div>
+  
+  <center>
+   <div><span style="color: greenyellow;">بالتوفيق لل جميع ♡<br>
+ 𝑮𝒐𝒐𝒅 𝒍𝒖𝒄𝒌 𝒕𝒐 𝒆𝒗𝒆𝒓𝒚𝒐
+ 𝒏𝒆 ♡ <span></cente> 
+</footer>
+
+<script>
+(function(){
+  // Dark mode toggle
+  const darkToggle = document.getElementById('darkModeToggle');
+  if (darkToggle) darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    darkToggle.innerHTML = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+  });
+
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const progressBar = document.getElementById('progressBar');
+    if (progressBar) progressBar.style.width = (winScroll / height) * 100 + '%';
+  });
+
+  // Intersection Observer for chapters
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.chapter').forEach(c => observer.observe(c));
+
+  // Search
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const resultsDiv = document.getElementById('searchResults');
+  function performSearch() {
+    const term = searchInput.value.trim();
+    if (resultsDiv) { resultsDiv.innerHTML = ''; resultsDiv.style.display = 'none'; }
+    if (!term) return;
+    document.querySelectorAll('.highlight').forEach(el => {
+      const parent = el.parentNode;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    });
+    const container = document.querySelector('.container');
+    if (!container) return;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const matches = [];
+    nodes.forEach(node => {
+      if (node.parentElement.tagName === 'SCRIPT' || node.parentElement.classList?.contains('highlight')) return;
+      const regex = new RegExp(`(${term})`, 'gi');
+      if (regex.test(node.textContent)) {
+        const span = document.createElement('span');
+        span.innerHTML = node.textContent.replace(regex, `<mark class="highlight" style="background:#f97316;color:white;border-radius:4px;padding:0 3px;">$1</mark>`);
+        node.parentNode.replaceChild(span, node);
+        const section = span.closest('.chapter, .bio-card, p');
+        if (section && !matches.includes(section)) matches.push(section);
+      }
+    });
+    if (matches.length && resultsDiv) {
+      resultsDiv.style.display = 'block';
+      matches.slice(0, 8).forEach((sec, idx) => {
+        const li = document.createElement('li');
+        li.textContent = (sec.classList.contains('chapter') ? sec.querySelector('h2')?.textContent : sec.textContent.slice(0, 60)) || `نتيجة ${idx+1}`;
+        li.addEventListener('click', () => { sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); resultsDiv.style.display = 'none'; });
+        resultsDiv.appendChild(li);
+      });
+    }
+  }
+  if (searchBtn) { searchBtn.addEventListener('click', performSearch); searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performSearch(); }); }
+
+  // ========== Quiz Helper ==========
+  function buildQuiz(containerId, checkBtnId, feedbackId, questions) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    let html = '';
+    questions.forEach((item, qi) => {
+      html += `<div class="quiz-question">${qi+1}. ${item.q}</div><div class="quiz-options">`;
+      item.options.forEach((opt, oi) => {
+        html += `<label><input type="radio" name="${containerId}_${qi}" value="${oi}"> ${opt}</label>`;
+      });
+      html += `</div>`;
+    });
+    container.innerHTML = html;
+    const checkBtn = document.getElementById(checkBtnId);
+    if (checkBtn) {
+      checkBtn.addEventListener('click', () => {
+        let score = 0;
+        questions.forEach((item, qi) => {
+          const selected = document.querySelector(`input[name="${containerId}_${qi}"]:checked`);
+          if (selected && parseInt(selected.value) === item.correct) score++;
+        });
+        document.getElementById(feedbackId).textContent = `نتيجتك: ${score} / ${questions.length} ✅`;
+      });
+    }
+  }
+
+  // ========== أسئلة الفصل الأول (الأساسيات) ==========
+  buildQuiz('quiz1','checkQuiz1','quiz1Feedback',[
+    {q:'شدة التيار الكهربي تُقاس بوحدة:', options:['فولت','أوم','أمبير','واط'], correct:2},
+    {q:'قانون أوم ينص على:', options:['V = I + R','V = I × R','I = V + R','R = V + I'], correct:1},
+    {q:'في التوصيل على التوالي:', options:['الجهد ثابت والتيار يتوزع','التيار ثابت والجهد يتوزع','كلاهما ثابتان','كلاهما يتوزعان'], correct:1},
+    {q:'المقاومة الكلية لمقاومتين (2Ω و 3Ω) على التوالي:', options:['1.2 Ω','5 Ω','6 Ω','0.5 Ω'], correct:1},
+    {q:'التوصيلية الكهربية (σ) تساوي:', options:['ρ','1/ρ','R × A','L/A'], correct:1},
+    {q:'وحدة فرق الجهد الكهربي:', options:['أمبير','أوم','واط','فولت'], correct:3},
+    {q:'في الدائرة المغلقة (قانون أوم الكامل): I =', options:['V/R','V/(R+r)','V-Ir','Vr'], correct:1},
+    {q:'القدرة الكهربية تحسب بالعلاقة:', options:['P = V+I','P = I²R','P = V/I','P = R/I'], correct:1},
+    {q:'إذا زادت مساحة مقطع الموصل، فإن مقاومته:', options:['تزيد','تنقص','تبقى ثابتة','تصبح صفراً'], correct:1},
+    {q:'شحنة الإلكترون تساوي:', options:['1.6 × 10⁻¹⁹ C','3 × 10⁸ C','9.1 × 10⁻³¹ C','6.02 × 10²³ C'], correct:0}
+  ]);
+
+  // ========== أسئلة الفصل الثاني (كيرشوف) ==========
+  buildQuiz('quiz2','checkQuiz2','quiz2Feedback',[
+    {q:'قانون كيرشوف الأول (KCL) يتعلق بـ:', options:['الجهد الكهربي','التيار الكهربي','المقاومة','الطاقة'], correct:1},
+    {q:'قانون كيرشوف الثاني (KVL) ينص على أن في المسار المغلق:', options:['ΣI = 0','ΣV = ΣIR','ΣR = 0','ΣP = 0'], correct:1},
+    {q:'عند تطبيق KCL في عقدة ما:', options:['مجموع الجهود = صفر','التيارات الداخلة = التيارات الخارجة','مجموع المقاومات = صفر','التيار ثابت'], correct:1},
+    {q:'إذا خرج التيار الكهربي من القطب الموجب للبطارية في مسار KVL، نعطيها إشارة:', options:['سالبة (−)','موجبة (+)','صفر','لا إشارة'], correct:1},
+    {q:'إذا كان اتجاه المسار مخالفاً لاتجاه التيار في مقاومة، نعطيها في KVL:', options:['−IR','+(IR)','صفر','IR/2'], correct:1},
+    {q:'قوانين كيرشوف تُستخدم بشكل أساسي لحل:', options:['دوائر بسيطة','دوائر معقدة لا تُحل بالتبسيط','حساب القدرة فقط','قياس التيار'], correct:1},
+    {q:'إذا خرجت قيمة التيار سالبة في حل كيرشوف، هذا يعني:', options:['الدائرة خاطئة','الاتجاه الحقيقي عكس المفترض','التيار = صفر','يجب إعادة الحل من البداية'], correct:1},
+    {q:'المقاومة الداخلية للبطارية (r) في قوانين كيرشوف تُعامل:', options:['تُهمل دائماً','كمقاومة عادية في نفس فرع البطارية','كمصدر جهد إضافي','كوصلة قصيرة'], correct:1}
+  ]);
+
+  // ========== أسئلة الفصل الثالث (أجهزة القياس) ==========
+  buildQuiz('quiz3','checkQuiz3','quiz3Feedback',[
+    {q:'الأميتر يوصل مع الدائرة على:', options:['التوازي','التوالي','التوالي أو التوازي','لا يهم'], correct:1},
+    {q:'الفولتميتر يتميز بأن مقاومته:', options:['صغيرة جداً','كبيرة جداً','تساوي صفر','تساوي مقاومة الدائرة'], correct:1},
+    {q:'وظيفة المجزئ (Shunt) في الأميتر:', options:['رفع الجهد','توسيع المدى لقياس تيارات أكبر','قياس المقاومة','توليد التيار'], correct:1},
+    {q:'تدريج الأوميتر يكون:', options:['منتظماً من اليسار لليمين','غير منتظم (عكسي)','بالفولت','خطياً'], correct:1},
+    {q:'الجلفانومتر الحساس يقيس زاوية انحراف قصوى تساوي:', options:['45°','180°','90°','360°'], correct:2},
+    {q:'لتحويل جلفانومتر إلى فولتميتر، نضيف:', options:['مجزئ على التوازي','ضاعف على التوالي','مجزئ على التوالي','ضاعف على التوازي'], correct:1},
+    {q:'عندما ينحرف مؤشر الأوميتر لـ 1/3 مداره، المقاومة المجهولة:', options:['تساوي مقاومة الجهاز','تساوي ضعف مقاومة الجهاز','تساوي ثلث مقاومة الجهاز','تساوي صفر'], correct:1},
+    {q:'لماذا لا يجوز توصيل الأميتر على التوازي؟', options:['لأن مقاومته كبيرة','لأن مقاومته صغيرة جداً فيسحب تياراً كبيراً ويحترق','لأنه لا يقيس الجهد','لأنه يقيس DC فقط'], correct:1}
+  ]);
+
+  // ========== أسئلة الفصل الرابع (المحول) ==========
+  buildQuiz('quiz4','checkQuiz4','quiz4Feedback',[
+    {q:'المحول الكهربي يعمل مع:', options:['التيار المستمر DC فقط','التيار المتردد AC فقط','كلا النوعين','لا يعمل مع أي منهما'], correct:1},
+    {q:'في محول مثالي: V<sub>s</sub>/V<sub>p</sub> =', options:['N<sub>p</sub>/N<sub>s</sub>','N<sub>s</sub>/N<sub>p</sub>','I<sub>s</sub>/I<sub>p</sub>','R<sub>s</sub>/R<sub>p</sub>'], correct:1},
+    {q:'محول رافع للجهد يكون فيه:', options:['N<sub>s</sub> > N<sub>p</sub>','N<sub>s</sub> < N<sub>p</sub>','N<sub>s</sub> = N<sub>p</sub>','V<sub>s</sub> < V<sub>p</sub>'], correct:0},
+    {q:'الشرائح الحديدية في قلب المحول تهدف إلى:', options:['زيادة الفيض','تقليل التيارات الدوامية','رفع الجهد','زيادة الكفاءة فقط'], correct:1},
+    {q:'كفاءة المحول تحسب من:', options:['V<sub>s</sub>/V<sub>p</sub>','(P<sub>خرج</sub>/P<sub>دخل</sub>) × 100%','N<sub>s</sub>/N<sub>p</sub>','I<sub>s</sub>/I<sub>p</sub>'], correct:1},
+    {q:'لماذا تنقل الكهرباء بجهد عالٍ جداً عبر الشبكة؟', options:['لأن الجهد العالي يزيد التيار','لأن الجهد العالي يقلل التيار فيقلل فقد الطاقة في الأسلاك','لأنه أكثر أماناً','لأن المحولات تتطلب ذلك'], correct:1},
+    {q:'في محول مثالي، علاقة التيار بالجهد:', options:['طردية','عكسية','لا توجد علاقة','تتوقف على المادة'], correct:1},
+    {q:'القلب الحديدي في المحول مصنوع من:', options:['الألومنيوم','الحديد الصواني المقسم لشرائح','النحاس','الكربون'], correct:1}
+  ]);
+
+  // ========== أسئلة الفصل الخامس (التيار المتردد) ==========
+  buildQuiz('quiz5','checkQuiz5','quiz5Feedback',[
+    {q:'القيمة الفعالة للتيار المتردد تساوي:', options:['I<sub>max</sub>','I<sub>max</sub>/√2','I<sub>max</sub>/2','2I<sub>max</sub>'], correct:1},
+    {q:'في دائرة المكثف فقط مع AC، التيار:', options:['يسبق الجهد بـ 90°','يتأخر عن الجهد بـ 90°','يتوافق مع الجهد','يسبق الجهد بـ 45°'], correct:0},
+    {q:'المفاعلة الحثية X<sub>L</sub> =', options:['2πfC','1/(2πfL)','2πfL','2πf/L'], correct:2},
+    {q:'في دائرة الرنين تكون المعاوقة الكلية:', options:['أعلى ما يمكن','تساوي صفر','تساوي R فقط (أدنى قيمة)','تساوي X<sub>L</sub>'], correct:2},
+    {q:'تردد الرنين يحسب من:', options:['f = 2π√LC','f = 1/(2π√LC)','f = LC/2π','f = √LC'], correct:1},
+    {q:'الملف (Inductor) عند توصيله بمصدر AC:', options:['يستهلك الطاقة كحرارة','يخزن الطاقة في مجال مغناطيسي','يشحن ويتفرغ','لا يؤثر على الدائرة'], correct:1},
+    {q:'معادلة المعاوقة الكلية Z =', options:['R + X<sub>L</sub> + X<sub>C</sub>','√(R² + (X<sub>L</sub>−X<sub>C</sub>)²)','R × (X<sub>L</sub>−X<sub>C</sub>)','R + X<sub>L</sub> − X<sub>C</sub>'], correct:1},
+    {q:'الأميتر الحراري يستخدم في قياس:', options:['DC فقط','AC فقط','كلا التيارين (AC و DC)','الجهد فقط'], correct:2},
+    {q:'في دائرة المقاومة مع AC، الجهد والتيار:', options:['الجهد يسبق التيار','التيار يسبق الجهد','متوافقان في الطور','متضادان في الطور'], correct:2},
+    {q:'المكثف في دائرة التيار المتردد يخزن الطاقة:', options:['كحرارة','في مجال مغناطيسي','في مجال كهربي','لا يخزن طاقة'], correct:2}
+  ]);
+
+  // ========== أسئلة الفصل السادس (المجال والحث) ==========
+  buildQuiz('quiz6','checkQuiz6','quiz6Feedback',[
+    {q:'الفيض المغناطيسي يكون أعظمياً عندما تكون الزاوية بين الملف والمجال:', options:['0°','45°','90°','180°'], correct:2},
+    {q:'قانون فاراداي للحث الكهرومغناطيسي: emf =', options:['NΔΦ/Δt','−NΔΦ/Δt','NΔI/Δt','BLv'], correct:1},
+    {q:'قاعدة لنز تنص على أن التيار المستحث:', options:['يساعد على التغيير الذي أوجده','يعارض التغيير الذي أوجده','لا يؤثر على التغيير','يضاعف التغيير الذي أوجده'], correct:1},
+    {q:'التيارات الدوامية تسبب:', options:['توليد تيار نافع','فقد طاقة كحرارة في المعادن','زيادة الكفاءة','تقليل الفيض'], correct:1},
+    {q:'وحدة الفيض المغناطيسي:', options:['تسلا (T)','ويبر (Wb)','أمبير (A)','هنري (H)'], correct:1},
+    {q:'المجال المغناطيسي للسلك المستقيم يحسب من:', options:['B = μI/2πd','B = μNI/2r','B = μNI/L','B = BIL sin θ'], correct:0},
+    {q:'عزم الازدواج المغناطيسي يكون أعظمياً عندما:', options:['الملف عمودي على المجال','الملف موازٍ للمجال','زاوية الملف مع المجال = 0°','تيار الملف يساوي صفر'], correct:1},
+    {q:'أفران الحث تعمل على مبدأ:', options:['الحث الذاتي','التيارات الدوامية','الحث المتبادل','قانون فاراداي المباشر'], correct:1}
+  ]);
+
+  // ========== أسئلة الفصل السابع (المحرك والديناميو) ==========
+  buildQuiz('quiz7','checkQuiz7','quiz7Feedback',[
+    {q:'الديناميو يحول:', options:['كهرباء إلى حركة','حركة إلى كهرباء','حرارة إلى كهرباء','ضوء إلى كهرباء'], correct:1},
+    {q:'قاعدة فلمنج اليسرى تُستخدم في:', options:['الديناميو','المحرك','المحول','الجلفانومتر'], correct:1},
+    {q:'قانون emf الفوري للديناميو:', options:['emf = NBAω cos θ','emf = NBAω','emf = NBAω sin θ','emf = NBA/ω'], correct:2},
+    {q:'القوة الدافعة العكسية في المحرك:', options:['تزيد سرعة المحرك بلا حدود','تنظم سرعة المحرك وتجعلها تستقر','لا تؤثر على المحرك','تسبب توقف المحرك'], correct:1},
+    {q:'لتحويل الديناميو ليعطي تياراً مستمراً (DC)، نستبدل الحلقتين بـ:', options:['حلقات أكثر','مقوم أسطواني (نصفي)','مكثف','ملف إضافي'], correct:1},
+    {q:'تركيب المحرك يشبه تركيب الديناميو، الفرق الأساسي هو:', options:['نوع المغناطيس','المقوم الأسطواني عوضاً عن الحلقتين الكاملتين','شكل الملف','مادة الفرشتين'], correct:1},
+    {q:'عزم الازدواج في المحرك ينشأ من:', options:['حركة الشحنات في المجال الكهربي','تأثير قوتين متضادتين على ضلعي الملف في مجال مغناطيسي','الحث الذاتي في الملف','تيار الاستهلاك'], correct:1},
+    {q:'الديناميو العادي (بحلقتين) ينتج:', options:['تياراً مستمراً (DC)','تياراً متردداً (AC)','لا ينتج تياراً','تيار نبضي فقط'], correct:1}
+  ]);
+
+})();
+</script>
+</body>
+</html>
